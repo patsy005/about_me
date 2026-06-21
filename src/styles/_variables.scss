@@ -1,0 +1,94 @@
+// Color Palette
+$color-primary: #7c3aed;
+$color-primary-light: #a78bfa;
+$color-primary-dark: #5b21b6;
+$color-accent: #e879a0;
+$color-accent-light: #fbb6ce;
+$color-accent-dark: #d53f8c;
+
+$color-bg: #fdfbff;
+$color-bg-alt: #f8f5fc;
+$color-bg-card: #ffffff;
+$color-bg-dark: #1a1025;
+$color-bg-dark-alt: #241533;
+$color-bg-dark-card: #2d1f3d;
+
+$color-text: #4a3f5c;
+$color-text-light: #8578a0;
+$color-text-heading: #1e1230;
+$color-text-dark: #e2dce8;
+$color-text-dark-heading: #f5f0ff;
+
+$color-border: #e8e0f0;
+$color-border-dark: #3d2e55;
+
+// Typography
+$font-heading:
+	'Inter',
+	system-ui,
+	-apple-system,
+	sans-serif;
+$font-body:
+	'Inter',
+	system-ui,
+	-apple-system,
+	sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+$fs-xs: 0, 75rem;
+$fs-sm: 0.875rem;
+$fs-base: 1rem;
+$fs-md: 1.125rem;
+$fs-lg: 1.25rem;
+$fs-xl: 1.5rem;
+$fs-2xl: 2rem;
+$fs-3xl: 2.5rem;
+$fs-4xl: 3.25rem;
+
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+$fw-bold: 700;
+
+// Spacing
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+$space-3xl: 4rem;
+$space-4xl: 6rem;
+
+// Layout
+$max-width: 1100px;
+$max-width-narrow: 800px;
+
+// Breakpoints
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Border Radius
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+$radius-full: 9999px;
+
+// Shadows
+$shadow-sm: 0 1px 3px rgba(124, 58, 237, 0.06);
+$shadow-md: 0 4px 12px rgba(124, 58, 237, 0.08);
+$shadow-lg: 0 8px 30px rgba(124, 58, 237, 0.12);
+$shadow-card: 0 2px 16px rgba(124, 58, 237, 0.06);
+
+// Transitions
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, $color-primary, $color-accent);
+$gradient-subtle: linear-gradient(135deg, rgba($color-primary, 0.05), rgba($color-accent, 0.05));
+$gradient-hero: linear-gradient(160deg, $color-bg 0%, rgba($color-primary, 0.04), 50%, rgba($color-accent, 0.06) 100%);

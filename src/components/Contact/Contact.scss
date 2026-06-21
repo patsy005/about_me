@@ -1,0 +1,59 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact {
+	@include section-padding;
+
+	&__container {
+		@include container($max-width-narrow);
+	}
+
+	&__cards {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: $space-lg;
+
+		@include respond-to(md) {
+			grid-template-columns: 1fr;
+		}
+	}
+}
+
+.contact-card {
+	@include card;
+	padding: $space-2xl $space-2xl;
+	text-align: center;
+	cursor: pointer;
+
+	&__icon {
+		@include flex-center;
+		width: 56px;
+		height: 56px;
+		margin: 0 auto $space-md;
+		border-radius: $radius-lg;
+		background: $gradient-subtle;
+		color: $color-primary;
+		border: 1px solid rgba($color-primary, 0.1);
+		transition: all $transition-base;
+	}
+
+	&:hover &__icon {
+		background: $gradient-primary;
+		color: #fff;
+		border-color: transparent;
+	}
+
+	&__title {
+		font-family: $font-heading;
+		font-size: $fs-base;
+		font-weight: $fw-semibold;
+		color: $color-text-heading;
+		margin-bottom: $space-xs;
+	}
+
+	&__value {
+		font-size: $fs-sm;
+		color: $color-text-light;
+		word-break: break-all;
+	}
+}

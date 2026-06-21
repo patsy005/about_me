@@ -1,0 +1,41 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section-header {
+	margin-bottom: $space-3xl;
+
+	&--center {
+		text-align: center;
+	}
+
+	&--left {
+		text-align: left;
+	}
+
+	&__title {
+		@include section-title;
+	}
+
+	&__subtitle {
+		font-size: $fs-md;
+		color: $color-text-light;
+		min-width: 550px;
+		line-height: 1.6;
+
+		.section-header--center & {
+			margin-inline: auto;
+		}
+	}
+
+	&__accent {
+		width: 48px;
+		height: 4px;
+		background: $gradient-primary;
+		border-radius: $radius-full;
+		margin-top: $space-lg;
+
+		.section-header--center & {
+			margin-inline: auto;
+		}
+	}
+}

@@ -1,0 +1,174 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+	position: relative;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	background: $gradient-hero;
+
+	&__container {
+		@include container;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding-top: $space-4xl;
+		padding-bottom: $space-3xl;
+		z-index: 1;
+	}
+
+	&__badge {
+		@include tag;
+		margin-bottom: $space-xl;
+		animation: fadeInUp 0.6s ease both;
+
+		&::before {
+			@include decorative-dot(8px, #34d399);
+			margin-right: $space-sm;
+			animation: pluse-grow 2s infinite;
+		}
+	}
+
+	&__title {
+		@include heading-style;
+		font-size: $fs-4xl;
+		margin-bottom: $space-md;
+		animation: fadeInUp 0.6s 0.1s ease both;
+
+		@include respond-to(md) {
+			font-size: $fs-3xl;
+		}
+
+		@include respond-to(sm) {
+			font-size: $fs-2xl;
+		}
+	}
+
+	&__name {
+		@include gradient-text;
+	}
+
+	&__role {
+		font-size: $fs-xl;
+		font-weight: $fw-semibold;
+		color: $color-primary;
+		margin-bottom: $space-lg;
+		animation: fadeInUp 0.6s 0.2s ease both;
+
+		@include respond-to(md) {
+			font-size: $fs-lg;
+		}
+	}
+
+	&__summary {
+		max-width: 600px;
+		font-size: $fs-md;
+		line-height: 1.7;
+		color: $color-text;
+		margin-bottom: $space-2xl;
+		animation: fadeInUp 0.6s 0.3s ease both;
+
+		@include respond-to(sm) {
+			font-size: $fs-base;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: $space-md;
+		flex-wrap: wrap;
+		justify-content: center;
+		animation: fadeInUp 0.6s 0.4s ease both;
+	}
+
+	&__btn {
+		&--primary {
+			@include button-primary;
+		}
+
+		&--outline {
+			@include button-outline;
+		}
+	}
+
+	&__scroll-hint {
+		display: flex;
+		align-items: center;
+		gap: $space-sm;
+		margin-top: $space-3xl;
+		font-size: $fs-sm;
+		color: $color-text-light;
+		animation: fadeIn 1s 0.8s ease both;
+	}
+
+	&__scroll-dot {
+		width: 20px;
+		height: 32px;
+		border: 2px solid rgba($color-primary, 0.3);
+		border-radius: 12px;
+		position: relative;
+
+		&::after {
+			content: '';
+			position: absolute;
+			top: 6px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 4px;
+			height: 8px;
+			background: $color-primary;
+			border-radius: $radius-full;
+			animation: float 1.5s ease-in-out infinite;
+		}
+	}
+
+	&__decoration {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	&__circle {
+		position: absolute;
+		border-radius: 50%;
+
+		&--1 {
+			width: 400px;
+			height: 400px;
+			top: -100px;
+			right: -100px;
+			background: radial-gradient(circle, rgba($color-accent, 0.06) 0%, transparent 70%);
+
+			@include respond-to(md) {
+				width: 250px;
+				height: 250px;
+			}
+		}
+
+		&--2 {
+			width: 300px;
+			height: 300px;
+			bottom: -50px;
+			left: -80px;
+			background: radial-gradient(circle, rgba($color-primary, 0.06) 0%, transparent 70%);
+
+			@include respond-to(md) {
+				width: 180px;
+				height: 180px;
+			}
+		}
+
+		&--3 {
+			width: 150px;
+			height: 150px;
+			top: 40%;
+			right: 15%;
+			background: radial-gradient(circle, rgba($color-accent-light, 0.1) 0%, transparent 70%);
+			animation: fload 6s ease-in-out infinite;
+		}
+	}
+}

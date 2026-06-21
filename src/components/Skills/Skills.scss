@@ -1,0 +1,94 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.skills {
+	@include section-padding;
+	background: $color-bg-alt;
+
+	&__container {
+		@include container;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: $space-lg;
+
+		@include respond-to(md) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__soft {
+		margin-top: $space-3xl;
+		text-align: center;
+	}
+
+	&__soft-title {
+		@include heading-style;
+		font-size: $fs-xl;
+		margin-bottom: $space-lg;
+	}
+
+	&__soft-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $space-sm;
+		justify-content: center;
+	}
+
+	&__soft-tag {
+		@include tag;
+		background: rgba($color-primary, 0.08);
+		color: $color-primary-dark;
+		border-color: rgba($color-primary, 0.2);
+
+		&:hover {
+			background: rgba($color-primary, 0.14);
+		}
+	}
+}
+
+.skill-card {
+	@include card;
+	padding: $space-xl;
+
+	&__icon {
+		@include flex-center;
+		width: 44px;
+		height: 44px;
+		border-radius: $radius-md;
+		background: $gradient-subtle;
+		font-size: $fs-lg;
+		margin-bottom: $space-md;
+		border: 1px solid rgba($color-primary, 0.1);
+	}
+
+	&__title {
+		font-family: $font-heading;
+		font-size: $fs-base;
+		font-weight: $fw-semibold;
+		color: $color-text-heading;
+		margin-bottom: $space-md;
+	}
+
+	&__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $space-xs;
+	}
+
+	&__tag {
+		font-size: $fs-xs;
+		padding: 4px 10px;
+		border-radius: $radius-full;
+		background: rgba($color-primary, 0.06);
+		color: $color-text;
+		border: 1px solid rgba($color-primary, 0.08);
+
+		&:hover {
+			background: rgba($color-primary, 0.12);
+			color: $color-primary;
+		}
+	}
+}

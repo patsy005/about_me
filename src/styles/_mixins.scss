@@ -1,0 +1,190 @@
+@use 'variables' as *;
+
+// breakpoints
+@mixin respond-to($breakpoint) {
+	@if $breakpoint == sm {
+		@media (max-width: $bp-sm) {
+			@content;
+		}
+	} @else if $breakpoint == md {
+		@media (max-width: $bp-md) {
+			@content;
+		}
+	} @else if $breakpoint == lg {
+		@media (max-width: $bp-lg) {
+			@content;
+		}
+	} @else if $breakpoint == xl {
+		@media (max-width: $bp-xl) {
+			@content;
+		}
+	}
+}
+
+@mixin respond-above($breakpoint) {
+	@if $breakpoint == sm {
+		@media (min-width: $bp-sm) {
+			@content;
+		}
+	} @else if $breakpoint == md {
+		@media (min-width: $bp-md) {
+			@content;
+		}
+	} @else if $breakpoint == lg {
+		@media (min-width: $bp-lg) {
+			@content;
+		}
+	} @else if $breakpoint == xl {
+		@media (min-width: $bp-xl) {
+			@content;
+		}
+	}
+}
+
+// layout
+@mixin container($max: $max-width) {
+	width: 100%;
+	max-width: $max;
+	margin-inline: auto;
+	padding-inline: $space-xl;
+
+	@include respond-to(md) {
+		padding-inline: $space-lg;
+	}
+
+	@include respond-to(sm) {
+		padding-inline: $space-md;
+	}
+}
+
+@mixin section-padding {
+	padding-block: $space-4xl;
+
+	@include respond-to(lg) {
+		padding-block: $space-3xl;
+	}
+
+	@include respond-to(md) {
+		padding-block: $space-2xl;
+	}
+}
+
+@mixin flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+@mixin flex-between {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+// cards
+@mixin card {
+	background: $color-bg-card;
+	border: 1px solid $color-border;
+	border-radius: $radius-lg;
+	box-shadow: $shadow-card;
+	transition:
+		transform $transition-base,
+		box-shadow $transition-base;
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: $shadow-lg;
+	}
+}
+
+// Tags / Chips
+@mixin tag {
+	display: inline-flex;
+	align-items: center;
+	padding: $space-xs $space-md;
+	font-size: $fs-sm;
+	font-weight: $fw-medium;
+	border-radius: $radius-full;
+	background: rgba($color-primary, 0.08);
+	color: $color-primary;
+	border: 1px solid rgba($color-primary, 0.15);
+	transition: all $transition-fast;
+
+	&:hover {
+		background: rgba($color-primary, 0.14);
+	}
+}
+
+// typography
+@mixin heading-style {
+	font-family: $font-heading;
+	color: $color-text-heading;
+	font-weight: $fw-bold;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+// section title
+@mixin section-title {
+	@include heading-style;
+	font-size: $fs-3xl;
+	margin-bottom: $space-lg;
+	position: relative;
+
+	@include respond-to(md) {
+		font-size: $fs-2xl;
+	}
+}
+
+// Gradient Text
+@mixin gradient-text {
+	background: $gradient-primary;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+// Button
+@mixin button-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: $space-sm;
+	padding: $space-md $space-xl;
+	font-size: $fs-sm;
+	font-weight: $fw-semibold;
+	font-family: $font-body;
+	color: #fff;
+	background: $gradient-primary;
+	border: none;
+	border-radius: $radius-full;
+	cursor: pointer;
+	transition: all $transition-base;
+	text-decoration: none;
+
+	&:hover {
+		transform: translateY(-1px);
+		box-shadow: $shadow-md;
+	}
+}
+
+@mixin button-outline {
+	@include button-primary;
+	background: transparent;
+	color: $color-primary;
+	border: 2px solid rgba($color-primary, 0.3);
+
+	&:hover {
+		border-color: $color-primary;
+		background: rgba($color-primary, 0.04);
+	}
+}
+
+// Decorative
+@mixin decorative-dot($size: 6px, $color: $color-accent) {
+	content: '';
+	display: inline-block;
+	width: $size;
+	height: $size;
+	background-color: $color;
+	border-radius: 50%;
+}

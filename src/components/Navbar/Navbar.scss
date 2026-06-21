@@ -1,0 +1,144 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	padding: $space-md 0;
+	transition: all $transition-base;
+
+	&--scrolled {
+		background: rgba($color-bg, 0.85);
+		backdrop-filter: blur(16px);
+		border-bottom: 1px solid $color-border;
+		padding: $space-sm 0;
+	}
+
+	&__inner {
+		@include container;
+		@include flex-between;
+	}
+
+	&__logo {
+		display: flex;
+		align-items: center;
+		gap: $space-sm;
+		font-size: $fs-lg;
+		font-weight: $fw-bold;
+		color: $color-text-heading;
+		cursor: pointer;
+		transition: color $transition-fast;
+
+		&:hover {
+			color: $color-primary;
+		}
+	}
+
+	&__logo-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: $gradient-primary;
+	}
+
+	&__links {
+		display: flex;
+		gap: $space-lg;
+
+		a {
+			font-size: $fs-sm;
+			font-weight: $fw-medium;
+			color: $color-text;
+			transition: color $transition-fast;
+			position: relative;
+
+			&::after {
+				content: '';
+				position: absolute;
+				bottom: -4px;
+				left: 0;
+				width: 0;
+				height: 2px;
+				background: $gradient-primary;
+				border-radius: $radius-full;
+				transition: width $transition-base;
+			}
+
+			&:hover,
+			&.active {
+				color: $color-primary;
+
+				&:after {
+					width: 100%;
+				}
+			}
+		}
+
+		@include respond-to(md) {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: rgba($color-bg, 0.97);
+			backdrop-filter: blur(20px);
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: $space-2xl;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity $transition-base;
+
+			&--open {
+				opacity: 1;
+				pointer-events: all;
+			}
+
+			a {
+				font-size: $fs-xl;
+			}
+		}
+	}
+
+	&__burger {
+		display: none;
+		flex-direction: column;
+		gap: 5px;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: $space-sm;
+		z-index: 101;
+
+		span {
+			display: block;
+			width: 22px;
+			height: 22px;
+			background: $color-text-heading;
+			border-radius: $radius-full;
+			transition: all $transition-base;
+		}
+
+		&--open {
+			span:nth-child(1) {
+				transform: rotate(45deg) translate(5px, 5px);
+			}
+
+			span:nth-child(2) {
+				opacity: 0;
+			}
+
+			span:nth-child(3) {
+				transform: rotate(-45deg) translate(5px, -5px);
+			}
+		}
+
+		@include respond-to(md) {
+			display: flex;
+		}
+	}
+}

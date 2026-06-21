@@ -1,0 +1,85 @@
+@use '../../styles/mixins' as *;
+@use '../../styles/variables' as *;
+
+.education {
+	@include section-padding;
+	background: $color-bg-alt;
+
+	&__container {
+		@include container($max-width-narrow);
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: $space-lg;
+
+		@include respond-to(md) {
+			grid-template-columns: 1fr;
+		}
+	}
+}
+
+.edu-card {
+	@include card;
+	padding: $space-2xl;
+	text-align: center;
+
+	&__icon {
+		font-size: $fs-3xl;
+		margin-bottom: $space-md;
+	}
+
+	&__degree {
+		font-family: $font-heading;
+		font-size: $fs-lg;
+		font-weight: $fw-bold;
+		color: $color-text-heading;
+		margin-bottom: $space-sm;
+	}
+
+	&__school {
+		font-size: $fs-sm;
+		color: $color-primary;
+		font-weight: $fw-medium;
+		margin-bottom: $space-sm;
+	}
+
+	&__detail {
+		font-size: $fs-sm;
+		color: $color-text-light;
+		margin-bottom: $space-md;
+	}
+
+	&__period {
+		display: flex;
+		@include tag;
+		font-size: $fs-xs;
+	}
+
+	&__languages {
+		display: flex;
+		flex-direction: column;
+		gap: $space-md;
+		margin-top: $space-md;
+	}
+}
+
+.lang-item {
+	@include flex-between;
+	padding: $space-md;
+	border-radius: $radius-md;
+	background: rgba($color-primary, 0.04);
+	border: 1px solid rgba($color-primary, 0.08);
+
+	&__name {
+		font-weight: $fw-semibold;
+		color: $color-text-heading;
+	}
+
+	&__level {
+		@include tag;
+		font-size: $fs-xs;
+		padding: 2px 10px;
+	}
+}
